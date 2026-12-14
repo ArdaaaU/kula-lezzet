@@ -374,7 +374,7 @@ export function MenuExplorer({ restaurants, items }: MenuExplorerProps) {
           </div>
 
           {/* Min / Max */}
-          <div className="grid grid-cols-2 gap-2 md:col-span-3">
+          <div className="grid grid-cols-2 gap-2 md:col-span-4">
             <input
               type="number"
               min={0}
@@ -395,62 +395,23 @@ export function MenuExplorer({ restaurants, items }: MenuExplorerProps) {
             />
           </div>
 
-          {/* Sort + View toggle */}
-          <div className="flex items-center gap-2 md:col-span-4">
-            <div className="relative flex-1">
-              <ArrowUpDown
-                size={14}
-                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
-              />
-              <select
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                aria-label="Sıralama"
-                className="w-full appearance-none rounded-xl border border-border bg-background py-2.5 pr-3 pl-8 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
-              >
-                <option value="default">Önerilen</option>
-                <option value="price-asc">En Ucuz</option>
-                <option value="price-desc">En Pahalı</option>
-                <option value="name-asc">A–Z</option>
-              </select>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Görünüm modu"
-              className="inline-flex shrink-0 rounded-xl border border-border bg-background p-1"
+          {/* Sort */}
+          <div className="relative md:col-span-3">
+            <ArrowUpDown
+              size={14}
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+            />
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              aria-label="Sıralama"
+              className="w-full appearance-none rounded-xl border border-border bg-background py-2.5 pr-3 pl-8 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
             >
-              <button
-                type="button"
-                onClick={() => setViewMode('menu')}
-                aria-pressed={viewMode === 'menu'}
-                title="Menü Listesi"
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                  viewMode === 'menu'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                <List size={14} />
-                <span className="hidden sm:inline">Liste</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('cards')}
-                aria-pressed={viewMode === 'cards'}
-                title="Fotoğraflı Kartlar"
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                  viewMode === 'cards'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                <LayoutGrid size={14} />
-                <span className="hidden sm:inline">Kart</span>
-              </button>
-            </div>
+              <option value="default">Önerilen Sıra</option>
+              <option value="price-asc">En Ucuz</option>
+              <option value="price-desc">En Pahalı</option>
+              <option value="name-asc">İsme Göre (A–Z)</option>
+            </select>
           </div>
         </div>
 
@@ -498,27 +459,64 @@ export function MenuExplorer({ restaurants, items }: MenuExplorerProps) {
         </div>
       </div>
 
-      {/* Results Header */}
-      <div className="mb-4 flex items-center justify-between text-sm">
-        <p className="font-medium text-muted-foreground">
-          <strong className="font-bold text-foreground">
-            {filteredItems.length}
-          </strong>{' '}
-          ürün ·{' '}
-          <strong className="font-bold text-foreground">
-            {groupedSections.length}
-          </strong>{' '}
-          kategori
-        </p>
-        {hasActiveFilters && (
+      {/* Results Header & Prominent View Switcher */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="font-medium text-muted-foreground">
+            <strong className="font-bold text-foreground">
+              {filteredItems.length}
+            </strong>{' '}
+            ürün ·{' '}
+            <strong className="font-bold text-foreground">
+              {groupedSections.length}
+            </strong>{' '}
+            kategori
+          </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetAll}
+              className="text-xs font-bold text-primary hover:underline cursor-pointer"
+            >
+              Filtreleri Temizle
+            </button>
+          )}
+        </div>
+
+        <div
+          role="group"
+          aria-label="Görünüm modu"
+          className="inline-flex shrink-0 items-center rounded-full border border-border bg-card p-1 shadow-xs"
+        >
           <button
             type="button"
-            onClick={resetAll}
-            className="text-xs font-bold text-primary hover:underline cursor-pointer"
+            onClick={() => setViewMode('menu')}
+            aria-pressed={viewMode === 'menu'}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+              viewMode === 'menu'
+                ? 'bg-primary text-primary-foreground shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
           >
-            Filtreleri Temizle
+            <List size={14} />
+            <span>Liste</span>
           </button>
-        )}
+          <button
+            type="button"
+            onClick={() => setViewMode('cards')}
+            aria-pressed={viewMode === 'cards'}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+              viewMode === 'cards'
+                ? 'bg-primary text-primary-foreground shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            <LayoutGrid size={14} />
+            <span>Kart</span>
+          </button>
+        </div>
       </div>
 
       {/* Empty State */}
