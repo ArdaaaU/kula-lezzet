@@ -60,6 +60,9 @@ export function App() {
           <p className="mt-1">
             Son menü güncellemesi: {formatSyncDate(menuData.syncedAt)}
           </p>
+          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-foreground">
+            Made By <span className="text-primary">Arda Utancak</span>
+          </p>
         </div>
       </footer>
     </div>
