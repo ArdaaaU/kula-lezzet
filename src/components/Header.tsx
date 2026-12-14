@@ -44,8 +44,14 @@ export function Header({
                   Kula
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground">
-                {restaurantCount} restoran · {itemCount} menü ürünü
+              <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+                <span>
+                  {restaurantCount} restoran · {itemCount} menü ürünü
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-foreground/85">
+                  Made By <span className="text-primary">Arda Utancak</span>
+                </span>
               </p>
             </div>
           </div>
