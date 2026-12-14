@@ -36,7 +36,7 @@
 
 | Restoran | Ürün Sayısı | İletişim |
 | :--- | :---: | :--- |
-| **Pizza Burada** | 165 | `0555 195 17 55` |
+| **Pizza Burada** | 160 | `0555 195 17 55` |
 | **MEDCEZİR CAFE** | 65 | `0545 211 32 04` |
 | **Coffee Luck** | 140 | `0501 091 55 52` |
 | **STORY FIRIN CAFE** | 202 | `0544 445 12 13` |

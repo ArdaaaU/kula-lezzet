@@ -117,6 +117,8 @@ function isExcludedNonFood(rawCategory, name) {
   return (
     rc.includes('nargile') ||
     rc.includes('oyun') ||
+    rc.includes('ekstra sos') ||
+    rc === 'soslar' ||
     nm.includes('nargile') ||
     nm.includes('playstation') ||
     nm.includes('marpuç') ||
